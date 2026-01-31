@@ -1,0 +1,10 @@
+module Rubics
+  module Gridlock
+    module Game
+      module Genarator
+        VERSION: String
+        # See the writing guide of rbs: https://github.com/ruby/rbs#guides
+      end
+    end
+  end
+end
