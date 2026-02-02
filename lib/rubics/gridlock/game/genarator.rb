@@ -21,6 +21,37 @@ module Rubics
               print row.to_s + "\n"
             end
           end
+          def place_shape(shape)
+            unless @board[shape.xpos][shape.ypos] == 0
+            shape.horizontal_fill_coordinates.each do |row|
+              shape.vertical_fill_coordinates.each do |col|
+                unless @board[row][col] == 0
+                  @board[row][col] = shape.symbol
+                end
+              end
+            end
+          end
+          def generate_board
+            i = 0
+              8.times do |x|
+                8.times do |y|
+                  shape_name = [
+                                Shape.new(x,y,x,y,"white","x","white_one",true),
+                                Shape.new(x,y,x,y,"white","x","white_two",true),
+                                Shape.new(x,y,x,y,"white","x","white_three",true),
+                                Shape.new(x,y,x,y,"orange","x","orange_square",true),
+                                Shape.new(x,y,x,y,"red","x","red_square",true),
+                                Shape.new(x,y,x,y,"green","x","green_four",true),
+                                Shape.new(x,y,x,y,"green","x","green_five",true),
+                                Shape.new(x,y,x,y,"blue","x","blue_three",true),
+                                Shape.new(x,y,x,y,"blue","x","blue_four",true),
+                                Shape.new(x,y,x,y,"blue","x","blue_five",true)
+                  ]
+              end
+            end
+
+
+          end
         end
         ##
         # white = card_one,card_two_card_three
@@ -30,7 +61,7 @@ module Rubics
         # red = red_square - 3 x 3
         class Shape
           attr_accessor :x,:y,:ypos,:xpos,:colour
-          attr_reader :name,char,:card_piece
+          attr_reader :name,:char,:card_piece
           def initialize(x,y,xpos,ypos,colour,char,name,card_piece)
             #grid reference can be coordinates or left to right like a book - row grid notation
             # all
@@ -53,7 +84,6 @@ module Rubics
             @vertical_max_bottom_right = @vertical_max_bottom_left + @x
           end
         end
-        alias_method :to_s, :name
         # white = card_one,card_two_card_three
         # 1x1 block on the game card
         def horizontal_fill_coordinates
