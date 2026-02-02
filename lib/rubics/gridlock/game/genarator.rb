@@ -15,6 +15,7 @@ module Rubics
              row << [0,0,0,0,0,0,0,0]
              row.flatten!
             end
+            @boards = @board
           end
           def print_board
             @board.each do |row|
@@ -35,22 +36,24 @@ module Rubics
             i = 0
               8.times do |x|
                 8.times do |y|
-                  shape_name = [
-                                Shape.new(x,y,x,y,"white","x","white_one",true),
-                                Shape.new(x,y,x,y,"white","x","white_two",true),
-                                Shape.new(x,y,x,y,"white","x","white_three",true),
-                                Shape.new(x,y,x,y,"orange","x","orange_square",true),
-                                Shape.new(x,y,x,y,"red","x","red_square",true),
-                                Shape.new(x,y,x,y,"green","x","green_four",true),
-                                Shape.new(x,y,x,y,"green","x","green_five",true),
-                                Shape.new(x,y,x,y,"blue","x","blue_three",true),
-                                Shape.new(x,y,x,y,"blue","x","blue_four",true),
-                                Shape.new(x,y,x,y,"blue","x","blue_five",true)
+                  shape= [
+                    Shape.new(x,y,x,y,"white","x","white_one",true),
+                    Shape.new(x,y,x,y,"white","x","white_two",true),
+                    Shape.new(x,y,x,y,"white","x","white_three",true),
+                    Shape.new(x,y,x,y,"orange","x","orange_square",false),
+                    Shape.new(x,y,x,y,"red","x","red_square",false),
+                    Shape.new(x,y,x,y,"green","x","green_four",false),
+                    Shape.new(x,y,x,y,"green","x","green_five",false),
+                    Shape.new(x,y,x,y,"blue","x","blue_three",false),
+                    Shape.new(x,y,x,y,"blue","x","blue_four",false),
+                    Shape.new(x,y,x,y,"blue","x","blue_five",false)
                   ]
+                  shape = current_shape[i]
+                  place_shape(shape)
+                  i += 1
+                end
               end
             end
-
-
           end
         end
         ##
@@ -82,7 +85,6 @@ module Rubics
             @horizontal_max_bottom_right = @horizontal_max_top_right * @y #keep to one axis in the brackets
             @vertical_max_bottom_left = @topleft + @y
             @vertical_max_bottom_right = @vertical_max_bottom_left + @x
-          end
         end
         # white = card_one,card_two_card_three
         # 1x1 block on the game card
@@ -95,5 +97,8 @@ module Rubics
       end
     end
   end
+  end
 end
-Rubics::Gridlock::Game::Genarator::Board.new.print_board
+
+game = Rubics::Gridlock::Game::Genarator::Board.new
+game.print_boards
